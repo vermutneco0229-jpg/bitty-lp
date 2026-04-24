@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bitty｜似合うを見つける診断サロン</title>
+<meta name="description" content="20年以上のアパレル経験を持つオーナーによる顔タイプ診断・骨格診断・パーソナルカラー診断。あなたに本当に似合うファッションをご提案します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Noto+Serif+JP:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-primary: #7FB5AB;
+    --color-primary-dark: #5E978D;
+    --color-primary-light: #A9CFC7;
+    --color-bg: #FBF8F3;
+    --color-bg-alt: #F4EFE6;
+    --color-text: #3D3D3D;
+    --color-text-light: #6B6B6B;
+    --color-accent: #D4A574;
+    --font-serif: 'Noto Serif JP', 'Yu Mincho', 'YuMincho', serif;
+    --font-sans: 'Noto Sans JP', 'Hiragino Sans', sans-serif;
+    --font-english: 'Cormorant Garamond', serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-serif);
+    color: var(--color-text);
+    background: var(--color-bg);
+    line-height: 1.9;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { max-width: 100%; display: block; }
+
+  a { color: inherit; text-decoration: none; }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ファーストビュー */
+  .hero {
+    width: 100%;
+    position: relative;
+    background: #fff;
+    overflow: hidden;
+  }
+
+  .hero-image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .hero-title {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-serif);
+    font-size: clamp(22px, 5.5vw, 40px);
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    color: #3D3D3D;
+    white-space: nowrap;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.6);
+    pointer-events: none;
+  }
+
+  /* セクション共通 */
+  section {
+    padding: 50px 0;
+  }
+
+  .section-label {
+    font-family: var(--font-english);
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    color: var(--color-primary);
+    text-align: center;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 12px;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+  }
+
+  .section-title-line {
+    width: 32px;
+    height: 1px;
+    background: var(--color-primary);
+    margin: 14px auto 28px;
+  }
+
+  .section-lead {
+    text-align: center;
+    font-size: 15px;
+    color: var(--color-text);
+    line-height: 2.2;
+    margin-bottom: 40px;
+  }
+
+  /* イントロ */
+  .intro {
+    background: var(--color-bg);
+    padding: 60px 0 50px;
+  }
+
+  .intro-heading {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 500;
+    text-align: center;
+    line-height: 2;
+    margin-bottom: 30px;
+    letter-spacing: 0.12em;
+  }
+
+  .intro-text {
+    text-align: center;
+    line-height: 2.2;
+    font-size: 15px;
+  }
+
+  .intro-text p + p { margin-top: 20px; }
+
+  .intro-quote {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--color-primary-dark);
+    margin: 30px 0;
+    letter-spacing: 0.1em;
+  }
+
+  .intro-owner {
+    margin: 36px auto 30px;
+    max-width: 480px;
+    text-align: center;
+  }
+
+  .intro-owner img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 8px 24px rgba(94, 151, 141, 0.15);
+  }
+
+  .intro-owner figcaption {
+    margin-top: 18px;
+    font-family: var(--font-serif);
+    font-size: 14px;
+    color: var(--color-primary-dark);
+    letter-spacing: 0.1em;
+    line-height: 1.8;
+  }
+
+  /* メニューカードのアイキャッチ画像 */
+  .menu-card-image {
+    margin: -36px -26px 20px;
+    height: 180px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .menu-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* ステップ用画像 */
+  .steps-image {
+    margin: 0 auto 40px;
+    max-width: 420px;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(94, 151, 141, 0.15);
+  }
+
+  .steps-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* CTAセクション画像 */
+  .cta-image {
+    max-width: 220px;
+    margin: 0 auto 22px;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  }
+
+  .cta-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* 装飾ラック画像 */
+  .decor-rack {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .decor-rack img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: saturate(0.85);
+  }
+
+  .decor-rack::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(251,248,243,0.3), rgba(244,239,230,0.4));
+  }
+
+  /* 診断の順番 */
+  .flow-recommend {
+    background: var(--color-bg-alt);
+    padding: 50px 0;
+  }
+
+  .flow-recommend-title {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 28px;
+    letter-spacing: 0.1em;
+  }
+
+  .flow-recommend-title .brand {
+    font-family: var(--font-english);
+    font-size: 26px;
+    color: var(--color-primary-dark);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  .flow-step {
+    background: #fff;
+    border: 1px solid var(--color-primary-light);
+    padding: 32px 24px 28px;
+    margin-bottom: 14px;
+    position: relative;
+    border-radius: 6px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(127, 181, 171, 0.08);
+  }
+
+  .flow-step-badge {
+    display: inline-block;
+    background: var(--color-primary);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    padding: 4px 18px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+
+  .flow-step-title {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--color-text);
+    letter-spacing: 0.06em;
+    line-height: 1.7;
+  }
+
+  .flow-step-title .plus-row {
+    display: block;
+    color: var(--color-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 700;
+    margin: 6px 0;
+  }
+
+  .flow-step-title .diag-name {
+    display: block;
+  }
+
+  .flow-arrow {
+    text-align: center;
+    color: var(--color-primary);
+    font-size: 14px;
+    margin: 4px 0;
+    letter-spacing: 0.5em;
+  }
+
+  .flow-note {
+    text-align: center;
+    font-size: 14px;
+    color: var(--color-text-light);
+    margin-top: 22px;
+    line-height: 1.9;
+  }
+
+  /* メニュー */
+  .menu {
+    background: var(--color-bg);
+    padding: 55px 0;
+  }
+
+  .menu-card {
+    background: #fff;
+    border: 1px solid #E9E4D9;
+    padding: 36px 26px 32px;
+    margin-bottom: 28px;
+    position: relative;
+    box-shadow: 0 2px 12px rgba(127, 181, 171, 0.06);
+  }
+
+  .menu-card-label {
+    display: inline-block;
+    background: var(--color-primary);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    padding: 5px 16px;
+    margin-bottom: 20px;
+  }
+
+  .menu-card-label.recommend {
+    background: var(--color-accent);
+  }
+
+  .menu-title {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    letter-spacing: 0.08em;
+  }
+
+  .menu-sub {
+    font-size: 14px;
+    color: var(--color-primary-dark);
+    margin-bottom: 24px;
+    letter-spacing: 0.06em;
+  }
+
+  .menu-desc {
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 24px;
+    color: var(--color-text);
+  }
+
+  .menu-for-title {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    margin: 20px 0 12px;
+    padding-left: 12px;
+    border-left: 3px solid var(--color-primary);
+    letter-spacing: 0.1em;
+  }
+
+  .menu-for-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 24px;
+  }
+
+  .menu-for-list li {
+    font-size: 14px;
+    line-height: 1.9;
+    padding: 6px 0 6px 22px;
+    position: relative;
+  }
+
+  .menu-for-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+
+  .menu-bonus {
+    background: var(--color-bg-alt);
+    padding: 18px 20px;
+    margin-bottom: 24px;
+    border-radius: 4px;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .menu-bonus-title {
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    margin-bottom: 6px;
+    font-family: var(--font-serif);
+    letter-spacing: 0.08em;
+  }
+
+  .menu-price {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    padding: 20px 0 10px;
+    border-top: 1px solid var(--color-bg-alt);
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .menu-duration {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-text-light);
+    letter-spacing: 0.06em;
+  }
+
+  .menu-amount {
+    font-family: var(--font-sans);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    letter-spacing: 0.02em;
+  }
+
+  .menu-amount .tax {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--color-text-light);
+    margin-left: 4px;
+  }
+
+  /* 診断の流れ */
+  .steps {
+    background: var(--color-bg-alt);
+    padding: 55px 0;
+  }
+
+  .step-item {
+    display: flex;
+    gap: 20px;
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(127, 181, 171, 0.25);
+  }
+
+  .step-item:last-child { border-bottom: none; }
+
+  .step-num {
+    flex-shrink: 0;
+    width: 60px;
+    text-align: center;
+  }
+
+  .step-num-label {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--color-primary);
+    display: block;
+  }
+
+  .step-num-number {
+    font-family: var(--font-sans);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    line-height: 1;
+    margin-top: 6px;
+    display: block;
+    letter-spacing: 0.02em;
+  }
+
+  .step-content-title {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    letter-spacing: 0.08em;
+  }
+
+  .step-content-text {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--color-text);
+  }
+
+  /* Q&A */
+  .faq {
+    background: var(--color-bg);
+    padding: 55px 0;
+  }
+
+  .faq-item {
+    background: #fff;
+    border: 1px solid #ECE6D7;
+    margin-bottom: 14px;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+
+  .faq-q {
+    padding: 20px 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.7;
+    position: relative;
+    user-select: none;
+  }
+
+  .faq-q::before {
+    content: "Q";
+    font-family: var(--font-sans);
+    font-size: 18px;
+    color: var(--color-primary);
+    font-weight: 700;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .faq-q::after {
+    content: "+";
+    margin-left: auto;
+    font-size: 22px;
+    color: var(--color-primary);
+    transition: transform 0.3s;
+    font-weight: 300;
+    flex-shrink: 0;
+  }
+
+  .faq-item.open .faq-q::after {
+    content: "−";
+  }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+    padding: 0 24px;
+    background: var(--color-bg-alt);
+  }
+
+  .faq-a-inner {
+    display: flex;
+    gap: 14px;
+    padding: 20px 0;
+    font-size: 14px;
+    line-height: 2;
+  }
+
+  .faq-a-inner::before {
+    content: "A";
+    font-family: var(--font-sans);
+    font-size: 18px;
+    color: var(--color-accent);
+    font-weight: 700;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .faq-item.open .faq-a {
+    max-height: 500px;
+  }
+
+  /* CTA */
+  .cta {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    padding: 60px 0;
+    color: #fff;
+    text-align: center;
+  }
+
+  .cta-label {
+    font-family: var(--font-english);
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 10px;
+  }
+
+  .cta-title {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+  }
+
+  .cta-text {
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 28px;
+    color: rgba(255,255,255,0.95);
+  }
+
+  .cta-text strong {
+    background: rgba(255,255,255,0.18);
+    padding: 2px 10px;
+    border-radius: 3px;
+    font-weight: 500;
+  }
+
+  .line-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: #06C755;
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 700;
+    padding: 20px 48px;
+    border-radius: 60px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    transition: all 0.3s;
+    letter-spacing: 0.08em;
+    min-width: 280px;
+  }
+
+  .line-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+  }
+
+  .line-icon {
+    width: 26px;
+    height: 26px;
+    fill: #fff;
+  }
+
+  .cta-note {
+    margin-top: 18px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.8;
+  }
+
+  /* フッター */
+  footer {
+    background: #2F3A39;
+    color: rgba(255,255,255,0.7);
+    padding: 28px 0;
+    text-align: center;
+    font-size: 12px;
+    font-family: var(--font-sans);
+    letter-spacing: 0.1em;
+  }
+
+  footer .brand-name {
+    font-family: var(--font-english);
+    font-size: 22px;
+    color: #fff;
+    font-style: italic;
+    margin-bottom: 10px;
+    display: block;
+    letter-spacing: 0.05em;
+  }
+
+  /* フローティングCTA */
+  .floating-cta {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .floating-cta.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .floating-cta .line-btn {
+    padding: 14px 32px;
+    font-size: 14px;
+    min-width: 240px;
+  }
+
+  /* レスポンシブ */
+  @media (max-width: 600px) {
+    body { font-size: 14px; }
+    .container { padding: 0 20px; }
+    section { padding: 42px 0; }
+    .intro { padding: 50px 0 42px; }
+    .flow-recommend { padding: 42px 0; }
+    .menu { padding: 48px 0; }
+    .steps { padding: 48px 0; }
+    .faq { padding: 48px 0; }
+    .cta { padding: 50px 0; }
+    .section-title { font-size: 21px; }
+    .flow-recommend-title { font-size: 17px; }
+    .flow-recommend-title .brand { font-size: 22px; }
+    .menu-card { padding: 30px 20px 28px; margin-bottom: 24px; }
+    .menu-card-image { margin: -30px -20px 18px; height: 160px; }
+    .menu-title { font-size: 18px; }
+    .menu-amount { font-size: 22px; }
+    .menu-duration { font-size: 14px; }
+    .cta-title { font-size: 20px; }
+    .line-btn { padding: 18px 32px; min-width: 260px; font-size: 15px; }
+    .step-item { gap: 14px; padding: 18px 0; }
+    .step-num { width: 48px; }
+    .step-num-number { font-size: 24px; }
+    .step-content-title { font-size: 15px; }
+    .intro-owner { margin: 28px auto 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ファーストビュー -->
+<div class="hero">
+  <img src="FV.png" alt="パーソナル診断について" class="hero-image">
+</div>
+
+<!-- 診断について -->
+<section class="intro">
+  <div class="container">
+    <div class="intro-text">
+      <p>似合う服を着ると、鏡を見るのが楽しくなって<br>自分のことが少しずつ好きになってきます。</p>
+      <p class="intro-quote">「ファッションは、人生を変える」<br>私は、本気でそう思っています。</p>
+      <p>似合う服選びのための選択の軸を持つために、<br>診断というツールをお勧めしています。</p>
+    </div>
+
+    <figure class="intro-owner">
+      <img src="owner.png" alt="Bitty オーナー">
+      <figcaption>20年以上のアパレル経験を持つ<br>オーナーが診断を行います</figcaption>
+    </figure>
+
+    <div class="intro-text">
+      <p>診断を受けて終わりではなく、<br>その後のライフスタイルに活用させてほしいので<br>一度に全ての診断を受けることは<br>お勧めしていません。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 診断の順番 -->
+<section class="flow-recommend">
+  <div class="container">
+    <h3 class="flow-recommend-title"><span class="brand">Bitty</span> おすすめの診断順序</h3>
+
+    <div class="flow-step">
+      <span class="flow-step-badge">STEP 01</span>
+      <div class="flow-step-title">
+        <span class="diag-name">顔タイプ診断「ベーシック」</span>
+        <span class="plus-row">＋</span>
+        <span class="diag-name">骨格診断</span>
+      </div>
+    </div>
+    <div class="flow-arrow">▼ ▼ ▼</div>
+    <div class="flow-step">
+      <span class="flow-step-badge">STEP 02</span>
+      <div class="flow-step-title">
+        <span class="diag-name">パーソナルカラー診断</span>
+      </div>
+    </div>
+
+    <p class="flow-note">知識を入れるだけでなく、<br>流行りに左右されないファッションの<br>楽しみ方をお伝えします。</p>
+  </div>
+</section>
+
+<!-- メニュー -->
+<section class="menu">
+  <div class="container">
+    <p class="section-label">Menu</p>
+    <h2 class="section-title">メニュー</h2>
+    <div class="section-title-line"></div>
+
+    <!-- メニュー1 -->
+    <div class="menu-card">
+      <div class="menu-card-image">
+        <img src="materials.png" alt="顔タイプ診断 資料">
+      </div>
+      <span class="menu-card-label recommend">RECOMMEND</span>
+      <h3 class="menu-title">顔タイプ診断「ベーシック」<br>＋ 骨格診断</h3>
+      <p class="menu-sub">― より詳しく「似合う」を知りたい方へ ―</p>
+      <p class="menu-desc">8タイプの特徴と似合うデザイン・素材まで親切丁寧にお伝えします。</p>
+
+      <div class="menu-for-title">こんな方におすすめ</div>
+      <ul class="menu-for-list">
+        <li>自分に似合うものを理論的に知りたい方</li>
+        <li>流行に流されずに何を選べばいいか迷っている方</li>
+        <li>自分に似合う服に出会いたい方</li>
+        <li>自分の魅力をもっと引き出したい方</li>
+      </ul>
+
+      <div class="menu-bonus">
+        <div class="menu-bonus-title">【 特典 】タイプ別オリジナル資料</div>
+        あなたの顔タイプに合わせた洋服のテイストやヘアメイクを、診断中にメモしながら、診断後のご自宅でも確認いただけます。
+      </div>
+
+      <div class="menu-price">
+        <span class="menu-duration">2.5h</span>
+        <span class="menu-amount">¥31,000<span class="tax">（税込）</span></span>
+      </div>
+    </div>
+
+    <!-- メニュー2 -->
+    <div class="menu-card">
+      <div class="menu-card-image">
+        <img src="color-draping.png" alt="パーソナルカラー診断">
+      </div>
+      <span class="menu-card-label">MENU 02</span>
+      <h3 class="menu-title">パーソナルカラー診断のみ</h3>
+      <p class="menu-sub">― 本当に似合う色を、精度高く ―</p>
+      <p class="menu-desc">一般的な4タイプではなく12タイプで診断するオーダーメイド型の本格メソッドです。<br><br>「青色系が似合う」だけでなく「この明るさ＋暗さ＋鮮やかさの青が一番似合う」までを精度高くお伝えします。顔タイプ・骨格診断で似合うものを分かったうえで、似合う色の取り入れ方をより実感してみてください。</p>
+
+      <div class="menu-for-title">こんな方におすすめ</div>
+      <ul class="menu-for-list">
+        <li>メイクや服の色選びに迷っている方</li>
+        <li>似合う色の合わせ方がわからない方</li>
+        <li>自分の魅力をもっと引き出したい方</li>
+      </ul>
+
+      <div class="menu-price">
+        <span class="menu-duration">2h</span>
+        <span class="menu-amount">¥18,000<span class="tax">（税込）</span></span>
+      </div>
+    </div>
+
+    <!-- メニュー3 -->
+    <div class="menu-card">
+      <div class="menu-card-image">
+        <img src="owner-smile.png" alt="顔タイプ診断">
+      </div>
+      <span class="menu-card-label">MENU 03</span>
+      <h3 class="menu-title">顔タイプ診断「ベーシック」のみ</h3>
+      <p class="menu-sub">― 似合うを、理論的に知る ―</p>
+      <p class="menu-desc">お客様のパーツを計測し、ファッションを徹底分析。洋服・靴・バッグ・アクセサリーまでトータルで見ます。</p>
+
+      <div class="menu-for-title">こんな方におすすめ</div>
+      <ul class="menu-for-list">
+        <li>お買い物で失敗したくない方</li>
+        <li>流行に流されず、自分に似合うものを選びたい方</li>
+        <li>似合うものがわからない方</li>
+      </ul>
+
+      <div class="menu-bonus">
+        <div class="menu-bonus-title">【 特典 】タイプ別オリジナル資料</div>
+        あなたの顔タイプに合わせた洋服のテイストやヘアメイクを、診断中にメモしながら、診断後のご自宅でも確認いただけます。
+      </div>
+
+      <div class="menu-price">
+        <span class="menu-duration">2h</span>
+        <span class="menu-amount">¥25,000<span class="tax">（税込）</span></span>
+      </div>
+    </div>
+
+    <!-- メニュー4 -->
+    <div class="menu-card">
+      <div class="menu-card-image">
+        <img src="clothes-rack.png" alt="骨格診断">
+      </div>
+      <span class="menu-card-label">MENU 04</span>
+      <h3 class="menu-title">骨格診断のみ</h3>
+      <p class="menu-sub">― 体型の特徴を、味方にする ―</p>
+      <p class="menu-desc">生まれ持った身体のラインから骨格シルエット・素材・デザインがわかります。気になる部分をカバーしつつ、自分らしいスタイルを見つけることができます。</p>
+
+      <div class="menu-for-title">こんな方におすすめ</div>
+      <ul class="menu-for-list">
+        <li>体型をカバーする服装を選びたい方</li>
+        <li>似合うシルエットがわからない方</li>
+      </ul>
+
+      <div class="menu-price">
+        <span class="menu-duration">60min</span>
+        <span class="menu-amount">¥12,000<span class="tax">（税込）</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 診断の流れ -->
+<section class="steps">
+  <div class="container">
+    <p class="section-label">Flow</p>
+    <h2 class="section-title">診断の流れ</h2>
+    <div class="section-title-line"></div>
+
+    <div class="step-item">
+      <div class="step-num">
+        <span class="step-num-label">STEP</span>
+        <span class="step-num-number">01</span>
+      </div>
+      <div class="step-content">
+        <h3 class="step-content-title">事前カウンセリング</h3>
+        <p class="step-content-text">事前にオンラインで、カウンセリング内容についてご記入いただきます。</p>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">
+        <span class="step-num-label">STEP</span>
+        <span class="step-num-number">02</span>
+      </div>
+      <div class="step-content">
+        <h3 class="step-content-title">ご来店</h3>
+        <p class="step-content-text">診断当日は、普段の服装・ヘアメイクでお越しください。</p>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">
+        <span class="step-num-label">STEP</span>
+        <span class="step-num-number">03</span>
+      </div>
+      <div class="step-content">
+        <h3 class="step-content-title">あなたの特徴を分析</h3>
+        <p class="step-content-text">目の形・顔・フェイスラインなど、当日お持ちいただいた服や骨格の特徴から、あなたのタイプを分析します。</p>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">
+        <span class="step-num-label">STEP</span>
+        <span class="step-num-number">04</span>
+      </div>
+      <div class="step-content">
+        <h3 class="step-content-title">タイプを判定</h3>
+        <p class="step-content-text">顔タイプ、骨格それぞれの中から、あなたのタイプを判定します。</p>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">
+        <span class="step-num-label">STEP</span>
+        <span class="step-num-number">05</span>
+      </div>
+      <div class="step-content">
+        <h3 class="step-content-title">似合うものをご提案</h3>
+        <p class="step-content-text">診断結果をもとに、洋服・バッグ・アクセサリーまで「似合う」ものをトータルでご提案します。実際に診断で使用したものはご購入いただけますので、イメージしやすいです。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="reserve">
+  <div class="container">
+    <p class="cta-label">Reservation</p>
+    <h2 class="cta-title">ご予約方法</h2>
+
+    <div class="cta-image">
+      <img src="line-phone.png" alt="LINEで予約">
+    </div>
+
+    <p class="cta-text">
+      各種診断をご希望の方は、<br>
+      公式LINEご登録後<br>
+      <strong>「予約」</strong>と一言メッセージを<br>お送りください。
+    </p>
+
+    <a href="https://line.me/R/ti/p/@xat.0000194862.h79" class="line-btn" target="_blank" rel="noopener">
+      <svg class="line-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+      </svg>
+      公式LINEで予約する
+    </a>
+
+    <p class="cta-note">お問い合わせ・ご相談だけでも<br>お気軽にどうぞ！</p>
+  </div>
+</section>
+
+<!-- Q&A -->
+<section class="faq">
+  <div class="container">
+    <p class="section-label">Q &amp; A</p>
+    <h2 class="section-title">よくあるご質問</h2>
+    <div class="section-title-line"></div>
+
+    <div class="faq-item">
+      <div class="faq-q">診断は予約が必要ですか？</div>
+      <div class="faq-a"><div class="faq-a-inner"><span>はい、完全予約制となっております。公式LINEからお問い合わせください。当日までに『事前カウンセリング』の回答をお願いしておりますので、ご予約時にご案内させていただきます。</span></div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">診断当日は、どんな服装で行けばいいですか？</div>
+      <div class="faq-a"><div class="faq-a-inner"><span>診断当日は普段の服装・ヘアメイクでお越しください。パーソナルカラー診断の場合は、首元が開いた服装でお越しいただくと診断がしやすくなります。</span></div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">一回受けただけで、似合うものを自分で選べるようになりますか？</div>
+      <div class="faq-a"><div class="faq-a-inner"><span>元々ファッションが得意な方はすぐに活用される方もいらっしゃいますが、診断に来られるお客様はそうでない方がほとんどです。繰り返し診断を受けることで、自分のものにできるようになります。リピーターコースもご用意していますので、変わりたいお客様を全力でサポートします！</span></div></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">診断で使用した服は、必ず購入しないといけませんか？</div>
+      <div class="faq-a"><div class="faq-a-inner"><span>診断で使用した服の購入は任意ですので、ご安心ください。あなたの心がときめく一着に出会えた時は、ぜひ購入をご検討いただけますと嬉しいです。</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- フローティングCTA -->
+<div class="floating-cta" id="floatingCta">
+  <a href="https://line.me/R/ti/p/@xat.0000194862.h79" class="line-btn" target="_blank" rel="noopener">
+    <svg class="line-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+    </svg>
+    LINEで予約する
+  </a>
+</div>
+
+<footer>
+  <div class="container">
+    <span class="brand-name">Bitty</span>
+    <p>&copy; Bitty All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script>
+  // FAQアコーディオン
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      q.parentElement.classList.toggle('open');
+    });
+  });
+
+  // フローティングCTA
+  const floatingCta = document.getElementById('floatingCta');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 600) {
+      floatingCta.classList.add('visible');
+    } else {
+      floatingCta.classList.remove('visible');
+    }
+  });
+</script>
+
+</body>
+</html>
